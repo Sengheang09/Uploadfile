@@ -16,7 +16,11 @@ public class CloudinaryClient {
     private Cloudinary cloudinary;
 
     public Map upload(MultipartFile file) throws IOException {
-        return cloudinary.uploader().upload(file.getBytes(), ObjectUtils.emptyMap());
+        return cloudinary.uploader()
+                .upload(
+                        file.getBytes(),
+                        ObjectUtils.emptyMap()
+                );
     }
 
     public Map delete(String publicId) throws IOException {
