@@ -13,4 +13,5 @@ public class ImageRequestDto {
     private String imageName;
 
     private MultipartFile file;
+
 }

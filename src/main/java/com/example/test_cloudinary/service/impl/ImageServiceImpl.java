@@ -49,6 +49,7 @@ public class ImageServiceImpl implements ImageService {
         }
 
         Map uploadResult = cloudinaryClient.upload(requestDto.getFile());
+
         String url = (String) uploadResult.get("url");
         String publicId = (String) uploadResult.get("public_id");
 
@@ -58,12 +59,17 @@ public class ImageServiceImpl implements ImageService {
         }
 
         ImageEntity image = new ImageEntity();
+
         image.setImageName(name);
+
         image.setImageUrl(url);
+
         image.setPublicId(publicId);
 
         ImageEntity savedImage = imageRepository.save(image);
+
         return imageMapper.toResponseDto(savedImage);
+
     }
 
     @Override
@@ -72,12 +78,12 @@ public class ImageServiceImpl implements ImageService {
                 .orElseThrow(() -> new RuntimeException("Image not found with id: " + id));
 
         if (requestDto.getFile() != null && !requestDto.getFile().isEmpty()) {
-            // Upload new image to Cloudinary
+
             Map uploadResult = cloudinaryClient.upload(requestDto.getFile());
             String newUrl = (String) uploadResult.get("url");
             String newPublicId = (String) uploadResult.get("public_id");
 
-            // Delete old image from Cloudinary
+
             if (image.getPublicId() != null) {
                 cloudinaryClient.delete(image.getPublicId());
             }
@@ -108,3 +114,5 @@ public class ImageServiceImpl implements ImageService {
         imageRepository.delete(image);
     }
 }
+
+

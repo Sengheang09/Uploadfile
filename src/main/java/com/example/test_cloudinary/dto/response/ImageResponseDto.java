@@ -10,9 +10,15 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ImageResponseDto {
+
     private Long id;
+
     private String imageName;
+
     private String imageUrl;
+
     private LocalDateTime uploadAt;
+
     private LocalDateTime updateAt;
+
 }
